@@ -1,0 +1,59 @@
+---
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border bg-white">
+  <div
+    class="mx-auto grid max-w-7xl gap-9 px-5 py-10 sm:px-8 md:grid-cols-[1.4fr_0.6fr] lg:px-12"
+  >
+    <div>
+      <a
+        href="/"
+        class="inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
+      >
+        <span
+          class="brand-logo size-9 shrink-0"
+          style={`--brand-logo-image: url("${site.logo}")`}
+          aria-hidden="true"
+        ></span>
+        <span class="flex flex-col">
+          <span class="text-sm font-extrabold leading-5 tracking-wide text-navy">{site.brandName}</span>
+          <span class="text-[9px] font-semibold tracking-[0.13em] text-secondary-text">
+            {site.brandDescriptor}
+          </span>
+        </span>
+      </a>
+      <p class="mt-4 max-w-md text-sm leading-6 text-secondary-text">
+        Katalog sementara trainer otomotif. Informasi akan diperbarui setelah
+        data resmi tersedia.
+      </p>
+    </div>
+    <div>
+      <h2 class="text-sm font-bold text-navy">Jelajahi</h2>
+      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-secondary-text">
+        <li><a class="rounded-sm hover:text-primary-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue" href="/">Beranda</a></li>
+        <li><a class="rounded-sm hover:text-primary-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue" href="/produk/">Produk</a></li>
+        <li><a class="rounded-sm hover:text-primary-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue" href="/kontak/">Kontak</a></li>
+      </ul>
+      <div class="mt-5 flex flex-col items-start gap-2 text-sm text-secondary-text">
+        <a
+          href={`https://wa.me/${site.contact.whatsappNumber.replace(/\D/g, "")}`}
+          class="rounded-sm hover:text-primary-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+        >
+          WhatsApp: {site.contact.whatsappNumber}
+        </a>
+        <p>{site.contact.address}</p>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-border">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4 text-xs text-secondary-text sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12"
+    >
+      <p>© {year} VocaSim. Informasi bersifat sementara.</p>
+      <p>{site.brandDescriptor}</p>
+    </div>
+  </div>
+</footer>

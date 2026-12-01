@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #15324b;
+  --color-primary-blue: #235b84;
+  --color-secondary-blue: #4e86b6;
+  --color-soft-blue: #eaf2f8;
+  --color-off-white: #f5f8fa;
+  --color-text: #182a39;
+  --color-secondary-text: #66798a;
+  --color-border: #dde6ed;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline-offset: 3px;
+  }
+}
+
+#primary-navigation a[aria-current="page"] {
+  color: var(--color-primary-blue);
+  background-color: var(--color-soft-blue);
+}
+
+#site-header {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.brand-logo {
+  background-color: var(--color-navy);
+  mask-image: var(--brand-logo-image);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+#site-header[data-scrolled="true"] {
+  border-color: rgb(255 255 255 / 18%);
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary-blue) var(--scroll-progress),
+    rgb(255 255 255 / 95%)
+  );
+  box-shadow: 0 8px 24px -18px rgb(21 50 75 / 55%);
+}
+
+#site-header[data-scrolled="true"] .brand-name,
+#site-header[data-scrolled="true"] #primary-navigation a,
+#site-header[data-scrolled="true"] #menu-toggle {
+  color: color-mix(in srgb, #fff var(--text-progress), var(--color-navy));
+}
+
+#site-header[data-scrolled="true"] .brand-descriptor {
+  color: color-mix(in srgb, #d3e0ea var(--text-progress), var(--color-secondary-text));
+}
+
+#site-header[data-scrolled="true"] .brand-logo {
+  background-color: color-mix(in srgb, #fff var(--text-progress), var(--color-navy));
+}
+
+#site-header[data-scrolled="true"] #primary-navigation a:hover {
+  color: color-mix(in srgb, #eaf2f8 var(--text-progress), var(--color-navy));
+}
+
+#site-header[data-scrolled="true"] #primary-navigation a[aria-current="page"] {
+  background-color: rgb(255 255 255 / 14%);
+}
+
+#site-header[data-scrolled="true"] #menu-toggle {
+  border-color: rgb(255 255 255 / 35%);
+}
+
+#site-header[data-scrolled="true"] #menu-toggle:hover {
+  background-color: rgb(255 255 255 / 12%);
+}
+
+@media (min-width: 48rem) {
+  #primary-navigation a[aria-current="page"] {
+    position: relative;
+    background-color: transparent;
+  }
+
+  #primary-navigation a[aria-current="page"]::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.75rem;
+    left: 0;
+    height: 2px;
+    background-color: var(--color-primary-blue);
+    content: "";
+  }
+
+  #site-header[data-scrolled="true"] #primary-navigation a[aria-current="page"] {
+    background-color: transparent;
+  }
+
+  #site-header[data-scrolled="true"] #primary-navigation a[aria-current="page"]::after {
+    background-color: #fff;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  #site-header[data-scrolled="true"] #primary-navigation {
+    border-color: rgb(255 255 255 / 18%);
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary-blue) var(--scroll-progress),
+      rgb(255 255 255 / 98%)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,181 @@
+<dialog
+  id="product-details-dialog"
+  class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border border-border bg-white p-0 text-left text-text shadow-2xl backdrop:bg-navy/60 backdrop:backdrop-blur-sm"
+  aria-labelledby="product-dialog-title"
+  aria-describedby="product-dialog-summary"
+>
+  <div class="flex items-start justify-between gap-5 border-b border-border px-5 py-5 sm:px-7">
+    <div>
+      <p class="text-[11px] font-bold tracking-[0.14em] text-primary-blue">DETAIL PRODUK</p>
+      <h2 id="product-dialog-title" class="mt-2 text-xl font-bold text-navy sm:text-2xl">
+      </h2>
+    </div>
+    <button
+      type="button"
+      data-product-dialog-close
+      class="grid size-10 shrink-0 place-items-center rounded-xl border border-border text-secondary-text transition-colors hover:bg-off-white hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+      aria-label="Tutup detail produk"
+    >
+      <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true">
+        <path
+          d="m6 6 12 12M18 6 6 18"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <div class="grid gap-6 p-5 sm:p-7 md:grid-cols-[0.9fr_1.1fr]">
+    <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-off-white p-3">
+      <img
+        id="product-dialog-image"
+        class="hidden h-full w-full rounded-lg bg-white object-contain"
+        alt=""
+      />
+      <p
+        id="product-dialog-image-placeholder"
+        class="px-5 text-center text-sm font-medium leading-6 text-secondary-text"
+      >
+        Desain produk akan ditambahkan.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-bold text-navy">Ringkasan Produk</h3>
+      <p id="product-dialog-summary" class="mt-2 text-sm leading-7 text-secondary-text"></p>
+
+      <div id="product-objectives-section" class="mt-6 border-t border-border pt-5">
+        <h3 class="text-sm font-bold text-navy">Tujuan Pembelajaran</h3>
+        <ul id="product-dialog-objectives" class="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-secondary-text"></ul>
+      </div>
+
+      <div id="product-applications-section" class="mt-5 border-t border-border pt-5">
+        <h3 class="text-sm font-bold text-navy">Aplikasi Pembelajaran</h3>
+        <ul id="product-dialog-applications" class="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-secondary-text"></ul>
+      </div>
+
+      <div id="product-specifications-section" class="mt-5 border-t border-border pt-5">
+        <h3 class="text-sm font-bold text-navy">Spesifikasi</h3>
+        <ul id="product-dialog-specifications" class="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-secondary-text"></ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const productDialog = document.querySelector<HTMLDialogElement>("#product-details-dialog");
+  const dialogTitle = document.querySelector<HTMLHeadingElement>("#product-dialog-title");
+  const dialogSummary = document.querySelector<HTMLParagraphElement>("#product-dialog-summary");
+  const dialogImage = document.querySelector<HTMLImageElement>("#product-dialog-image");
+  const imagePlaceholder = document.querySelector<HTMLParagraphElement>(
+    "#product-dialog-image-placeholder",
+  );
+  const objectivesList = document.querySelector<HTMLUListElement>("#product-dialog-objectives");
+  const applicationsList = document.querySelector<HTMLUListElement>(
+    "#product-dialog-applications",
+  );
+  const specificationsList = document.querySelector<HTMLUListElement>(
+    "#product-dialog-specifications",
+  );
+  const objectivesSection = document.querySelector<HTMLDivElement>(
+    "#product-objectives-section",
+  );
+  const applicationsSection = document.querySelector<HTMLDivElement>(
+    "#product-applications-section",
+  );
+  const specificationsSection = document.querySelector<HTMLDivElement>(
+    "#product-specifications-section",
+  );
+  const closeButton = document.querySelector<HTMLButtonElement>("[data-product-dialog-close]");
+
+  if (
+    productDialog &&
+    dialogTitle &&
+    dialogSummary &&
+    dialogImage &&
+    imagePlaceholder &&
+    objectivesList &&
+    applicationsList &&
+    specificationsList &&
+    objectivesSection &&
+    applicationsSection &&
+    specificationsSection &&
+    closeButton
+  ) {
+    const readList = (value: string | undefined) => {
+      if (!value) return [];
+
+      const parsed: unknown = JSON.parse(value);
+      if (!Array.isArray(parsed) || !parsed.every((item) => typeof item === "string")) {
+        throw new Error("Data detail produk harus berupa daftar teks.");
+      }
+
+      return parsed;
+    };
+
+    const renderList = (list: HTMLUListElement, values: string[]) => {
+      list.replaceChildren(
+        ...values.map((value) => {
+          const item = document.createElement("li");
+          item.textContent = value;
+          return item;
+        }),
+      );
+    };
+
+    productDialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      productDialog.close();
+    });
+
+    productDialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        productDialog.close();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const trigger = event.target.closest<HTMLButtonElement>("[data-product-dialog-trigger]");
+      if (trigger) {
+        dialogTitle.textContent = trigger.dataset.productTitle ?? "";
+        dialogSummary.textContent = trigger.dataset.productSummary ?? "";
+        const objectives = readList(trigger.dataset.productLearningObjectives);
+        const applications = readList(trigger.dataset.productLearningApplications);
+        const specifications = readList(trigger.dataset.productSpecifications);
+        renderList(objectivesList, objectives);
+        renderList(applicationsList, applications);
+        renderList(specificationsList, specifications);
+        objectivesSection.hidden = objectives.length === 0;
+        applicationsSection.hidden = applications.length === 0;
+        specificationsSection.hidden = specifications.length === 0;
+
+        const imagePath = trigger.dataset.productImage;
+        if (imagePath) {
+          dialogImage.src = imagePath;
+          dialogImage.alt = trigger.dataset.productImageAlt ?? "";
+          dialogImage.classList.remove("hidden");
+          imagePlaceholder.classList.add("hidden");
+        } else {
+          dialogImage.removeAttribute("src");
+          dialogImage.alt = "";
+          dialogImage.classList.add("hidden");
+          imagePlaceholder.classList.remove("hidden");
+        }
+
+        productDialog.showModal();
+        return;
+      }
+
+      if (event.target.closest("[data-product-dialog-close]") === closeButton) {
+        productDialog.close();
+      } else if (event.target === productDialog) {
+        productDialog.close();
+      }
+    });
+  }
+</script>

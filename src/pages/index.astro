@@ -1,0 +1,186 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import ProductCard from "../components/ProductCard.astro";
+import ProductDialog from "../components/ProductDialog.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { site } from "../data/site";
+import { getCollection } from "astro:content";
+
+const featuredProduct = (await getCollection("products")).find(
+  (product) => product.id === "motor-starter-trainer",
+);
+
+if (!featuredProduct) {
+  throw new Error("Produk pilihan Motor Starter Trainer tidak ditemukan.");
+}
+---
+
+<BaseLayout title={site.title} description={site.description}>
+  <Navbar />
+
+  <main>
+    <section
+      id="beranda"
+      class="relative isolate overflow-hidden bg-white"
+      aria-labelledby="hero-title"
+    >
+      <div
+        class="pointer-events-none absolute -right-36 -top-32 -z-10 size-[30rem] rounded-full bg-soft-blue/70 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-12 lg:pb-24 lg:pt-24"
+      >
+        <div>
+          <p
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-bold tracking-[0.12em] text-primary-blue"
+          >
+            <span class="size-2 rounded-full bg-secondary-blue"></span>
+            VocaSim
+          </p>
+          <h1
+            id="hero-title"
+            class="max-w-2xl text-4xl font-extrabold leading-[1.12] tracking-[-0.04em] text-navy sm:text-5xl lg:text-[3.5rem]"
+          >
+            Mendukung Pembelajaran Vokasional Melalui Teknologi Praktik.
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-secondary-text sm:text-lg sm:leading-8">
+            Temukan trainer otomotif untuk mendukung kegiatan praktik dan
+            pengembangan keterampilan di lingkungan pendidikan.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="/produk/">Jelajahi Produk <span aria-hidden="true">→</span></Button>
+            <Button href="/kontak/" variant="secondary">Hubungi Kami</Button>
+          </div>
+          <div class="mt-10 flex items-center gap-3 border-t border-border pt-6">
+            <span
+              class="grid size-10 shrink-0 place-items-center rounded-xl bg-soft-blue text-primary-blue"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" fill="none" class="size-5">
+                <path
+                  d="M4 19.5h16M6.5 19.5V8.2L12 4l5.5 4.2v11.3M9 19.5v-6h6v6M9 9.5h.01M12 9.5h.01M15 9.5h.01"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <p class="text-sm leading-6 text-secondary-text">
+              Untuk sekolah kejuruan dan pembelajaran otomotif
+            </p>
+          </div>
+        </div>
+
+        <figure
+          class="relative mx-auto w-full max-w-xl rounded-[1.75rem] border border-border bg-off-white p-3 shadow-[0_24px_70px_-38px_rgba(21,50,75,0.42)]"
+        >
+          <img
+            src={site.homepageImage}
+            alt={site.homepageImageAlt}
+            class="aspect-[4/3] w-full rounded-[1.25rem] bg-white object-contain"
+            width="1024"
+            height="1365"
+            fetchpriority="high"
+          />
+          <figcaption class="sr-only">{featuredProduct.data.title}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bg-off-white py-16 sm:py-20 lg:py-24" aria-labelledby="intro-title">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-12">
+        <div>
+          <p class="mb-3 text-xs font-bold tracking-[0.16em] text-primary-blue">
+            TENTANG KAMI
+          </p>
+          <h2
+            id="intro-title"
+            class="max-w-md text-3xl font-bold leading-tight tracking-[-0.03em] text-navy sm:text-4xl"
+          >
+            Solusi inovatif perangkat pembelajaran vokasi berbasis simulator interaktif.
+          </h2>
+        </div>
+        <div class="lg:pt-8">
+          <p class="text-base leading-8 text-secondary-text">
+            VocaSim merupakan unit bisnis berbasis kepakaran vokasi dari{" "}
+            {site.brandName}, yang mengembangkan trainer kit, media pembelajaran
+            interaktif, dan perangkat ajar untuk SMK, perguruan tinggi vokasi,
+            serta lembaga pelatihan teknik.
+          </p>
+          <p class="mt-4 text-sm leading-7 text-secondary-text">
+            Konsep 3-in-1 VocaSim menggabungkan perangkat keras trainer,
+            simulator perangkat lunak 2D/3D, serta materi pembelajaran seperti
+            modul ajar, job sheet, LKPD, dan rubrik asesmen.
+          </p>
+          <div class="mt-7 rounded-2xl border border-border bg-white p-5 sm:p-6">
+            <p class="text-xs font-bold tracking-[0.14em] text-primary-blue">VISI TIM</p>
+            <p class="mt-3 text-sm leading-7 text-navy sm:text-base">
+              {site.vision}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="produk" class="bg-off-white py-16 sm:py-20 lg:py-24" aria-labelledby="products-title">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="KATALOG"
+            title="Produk pilihan"
+            description="Kenali salah satu trainer yang tersedia dalam katalog."
+            id="products-title"
+          />
+        </div>
+        <div class="mt-9 grid max-w-md gap-5">
+          <ProductCard
+            title={featuredProduct.data.title}
+            summary={featuredProduct.data.summary}
+            image={featuredProduct.data.image}
+            imageAlt={featuredProduct.data.imageAlt}
+            placeholder={featuredProduct.data.placeholder}
+            learningObjectives={featuredProduct.data.learningObjectives}
+            learningApplications={featuredProduct.data.learningApplications}
+            specifications={featuredProduct.data.specifications}
+          />
+        </div>
+        <div class="mt-7">
+          <Button href="/produk/" variant="secondary">
+            Lihat halaman produk <span aria-hidden="true">→</span>
+          </Button>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="bg-navy py-14 sm:py-16" aria-labelledby="contact-title">
+      <div class="mx-auto flex max-w-7xl flex-col gap-7 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
+        <div class="max-w-2xl">
+          <p class="mb-3 text-xs font-bold tracking-[0.16em] text-[#AFCBE2]">
+            DISKUSIKAN KEBUTUHAN ANDA
+          </p>
+          <h2
+            id="contact-title"
+            class="text-2xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-3xl"
+          >
+            Sedang mencari trainer otomotif untuk kebutuhan sekolah Anda?
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-[#D3E0EA]">
+            Hubungi tim kami melalui informasi kontak yang tersedia.
+          </p>
+        </div>
+        <Button href="/kontak/" variant="light">
+          Lihat halaman kontak <span aria-hidden="true">→</span>
+        </Button>
+      </div>
+    </section>
+  </main>
+
+  <ProductDialog />
+  <Footer />
+</BaseLayout>

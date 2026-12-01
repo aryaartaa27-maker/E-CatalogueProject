@@ -1,0 +1,15 @@
+VOCASIM
+
+Solusi Inovatif Perangkat Pembelajaran Vokasi Berbasis Simulator Interaktif
+
+VocaSim hadir sebagai unit bisnis berbasis kepakaran vokasi yang bergerak dalam pengembangan trainer kit, media pembelajaran interaktif, dan perangkat ajar terlengkap untuk SMK Pusat Keunggulan, Perguruan Tinggi Vokasi, dan Lembaga Pelatihan Teknik. Setiap produk VocaSim dikembangkan berkonsep 3-in-1 Solution: kombinasi perangkat keras (hardware trainer), perangkat lunak (software simulator 2D/3D), serta modul pembelajaran lengkap (Modul Ajar, Job Sheet, LKPD, dan Rubrik Asesmen) yang siap diimplementasikan langsung di kelas
+
+BAB I: PENDAHULUAN
+1.1 Latar Belakang
+Tantangan utama yang dihadapi mayoritas SMK di Indonesia adalah terbatasnya sarana alat praktikum standar industri. Peralatan nyata memiliki harga pengadaan yang sangat mahal, biaya perawatan tinggi, serta risiko kecelakaan kerja. VocaSim hadir menghadirkan alternatif penyedia Trainer Kit dan Simulator Praktik.
+1.2 Visi & Misi Usaha
+VISI: "Menjadi penyedia trainer kit dan media pembelajaran vokasi terdepan yang inovatif, aman, terjangkau, serta terintegrasi penuh dengan standar kebutuhan dunia industri."
+1.3 Tujuan
+• Tujuan Produk: Menyediakan alat peraga portabel & simulator interaktif terintegrasi modul standar.
+• Tujuan Efisiensi: Membantu sekolah menghemat hingga 60% anggaran pengadaan sarana praktikum.
+• Tujuan Komersial: Menjadi vendor utama sarana praktikum SMK Pusat Keunggulan.

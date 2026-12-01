@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import Footer from "../../components/Footer.astro";
+import Navbar from "../../components/Navbar.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import ProductDialog from "../../components/ProductDialog.astro";
+import { site } from "../../data/site";
+import { getCollection } from "astro:content";
+
+const title = `Katalog Produk | ${site.brandName}`;
+const description =
+  "Lihat trainer otomotif beserta gambar desain dan ringkasan informasinya.";
+const products = (await getCollection("products")).sort(
+  (first, second) => first.data.order - second.data.order,
+);
+---
+
+<BaseLayout title={title} description={description}>
+  <Navbar />
+
+  <main>
+    <section class="bg-off-white py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <nav aria-label="Breadcrumb" class="mb-8">
+          <ol class="flex items-center gap-2 text-sm text-secondary-text">
+            <li><a class="hover:text-primary-blue" href="/">Beranda</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-semibold text-navy">Produk</li>
+          </ol>
+        </nav>
+        <p class="mb-3 text-xs font-bold tracking-[0.16em] text-primary-blue">KATALOG</p>
+        <h1
+          id="products-title"
+          class="text-3xl font-bold leading-tight tracking-[-0.03em] text-navy sm:text-4xl"
+        >
+          Katalog Produk
+        </h1>
+        <p class="mt-4 max-w-2xl text-sm leading-7 text-secondary-text sm:text-base">
+          Jelajahi trainer otomotif untuk mendukung kegiatan pembelajaran dan praktik.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14 sm:py-20 lg:py-24" aria-labelledby="product-list-title">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div class="mb-8 max-w-2xl">
+          <h2 id="product-list-title" class="text-2xl font-bold text-navy">Daftar produk</h2>
+          <p class="mt-3 text-sm leading-7 text-secondary-text">
+            Pilih kartu untuk melihat informasi produk lebih lanjut.
+          </p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <ProductCard
+              title={product.data.title}
+              summary={product.data.summary}
+              image={product.data.image}
+              imageAlt={product.data.imageAlt}
+              placeholder={product.data.placeholder}
+              learningObjectives={product.data.learningObjectives}
+              learningApplications={product.data.learningApplications}
+              specifications={product.data.specifications}
+            />
+          ))}
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <Button href="/kontak/">Diskusikan kebutuhan Anda</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <ProductDialog />
+  <Footer />
+</BaseLayout>

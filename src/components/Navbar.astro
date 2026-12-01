@@ -1,0 +1,119 @@
+---
+import { site } from "../data/site";
+
+const normalizePath = (path: string) => (path === "/" ? path : path.replace(/\/+$/, ""));
+const currentPath = normalizePath(Astro.url.pathname);
+
+const links = [
+  { label: "Beranda", href: "/" },
+  { label: "Produk", href: "/produk/" },
+  { label: "Kontak", href: "/kontak/" },
+];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-border/80 bg-white/95 backdrop-blur"
+>
+  <nav
+    class="mx-auto flex min-h-[4.5rem] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12"
+    aria-label="Navigasi utama"
+  >
+    <a
+      href="/"
+      class="inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
+      aria-label={`${site.brandName}, ke beranda`}
+    >
+      <span
+        class="brand-logo size-9 shrink-0"
+        style={`--brand-logo-image: url("${site.logo}")`}
+        aria-hidden="true"
+      ></span>
+      <span class="flex flex-col">
+        <span class="brand-name text-sm font-extrabold leading-5 tracking-wide text-navy">{site.brandName}</span>
+        <span class="brand-descriptor text-[9px] font-semibold tracking-[0.13em] text-secondary-text">
+          {site.brandDescriptor}
+        </span>
+      </span>
+    </a>
+
+    <button
+      id="menu-toggle"
+      class="grid size-11 place-items-center rounded-xl border border-border text-navy transition-colors hover:bg-off-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue md:hidden"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Buka menu navigasi"
+    >
+      <svg viewBox="0 0 24 24" fill="none" class="size-5">
+        <path
+          d="M4 7h16M4 12h16M4 17h16"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+
+    <div
+      id="primary-navigation"
+      class="absolute left-0 right-0 top-full hidden border-b border-border bg-white px-5 pb-4 shadow-lg md:static md:flex md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+    >
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={currentPath === normalizePath(link.href) ? "page" : undefined}
+          class="block rounded-lg px-3 py-3 text-sm font-semibold text-secondary-text transition-colors hover:text-primary-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue md:relative md:rounded-sm md:px-0 md:py-2"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("#site-header");
+  const menuButton = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const navigation = document.querySelector<HTMLDivElement>("#primary-navigation");
+
+  if (header) {
+    let updateFrame = 0;
+    const updateHeaderColor = () => {
+      if (updateFrame) return;
+
+      updateFrame = window.requestAnimationFrame(() => {
+        const progress = Math.min(window.scrollY / 120, 1);
+        const textProgress = Math.min(Math.max((progress - 0.78) / 0.22, 0), 1);
+
+        header.dataset.scrolled = String(progress > 0);
+        header.style.setProperty("--scroll-progress", `${progress * 100}%`);
+        header.style.setProperty("--text-progress", `${textProgress * 100}%`);
+        updateFrame = 0;
+      });
+    };
+
+    updateHeaderColor();
+    window.addEventListener("scroll", updateHeaderColor, { passive: true });
+  }
+
+  if (menuButton && navigation) {
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      menuButton.setAttribute(
+        "aria-label",
+        isExpanded ? "Buka menu navigasi" : "Tutup menu navigasi",
+      );
+      navigation.classList.toggle("hidden", isExpanded);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a[href]")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Buka menu navigasi");
+        navigation.classList.add("hidden");
+      }
+    });
+  }
+</script>

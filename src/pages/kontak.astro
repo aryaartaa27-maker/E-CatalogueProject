@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import { site } from "../data/site";
+
+const whatsappDigits = site.contact.whatsappNumber.replace(/\D/g, "");
+const whatsappHref =
+  whatsappDigits.length >= 8 && whatsappDigits.length <= 15
+    ? `https://wa.me/${whatsappDigits}`
+    : undefined;
+const emailHref = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contact.emailAddress)
+  ? `mailto:${site.contact.emailAddress}`
+  : undefined;
+
+const contactMethods = [
+  {
+    title: "WhatsApp",
+    value: site.contact.whatsappNumber,
+    href: whatsappHref,
+  },
+  {
+    title: "Email",
+    value: site.contact.emailAddress,
+    href: emailHref,
+  },
+  {
+    title: "Lokasi",
+    value: site.contact.address,
+    href: undefined,
+  },
+].filter((method) => method.value);
+
+const title = `Kontak | ${site.brandName}`;
+const description =
+  "Informasi kontak untuk berdiskusi mengenai kebutuhan trainer otomotif.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Navbar />
+
+  <main>
+    <section class="bg-off-white py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <nav aria-label="Breadcrumb" class="mb-8">
+          <ol class="flex items-center gap-2 text-sm text-secondary-text">
+            <li><a class="hover:text-primary-blue" href="/">Beranda</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-semibold text-navy">Kontak</li>
+          </ol>
+        </nav>
+        <p class="mb-3 text-xs font-bold tracking-[0.16em] text-primary-blue">
+          HUBUNGI KAMI
+        </p>
+        <h1 class="max-w-3xl text-3xl font-bold leading-tight tracking-[-0.03em] text-navy sm:text-4xl">
+          Mari Diskusikan Kebutuhan Trainer Otomotif Anda.
+        </h1>
+        <p class="mt-4 max-w-2xl text-sm leading-7 text-secondary-text sm:text-base">
+          Hubungi tim kami untuk mendapatkan informasi lebih lanjut mengenai
+          trainer dan kebutuhan pembelajaran otomotif.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14 sm:py-20 lg:py-24" aria-label="Informasi kontak">
+      <div class="mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
+        {contactMethods.map((method, index) => (
+          <article class="rounded-2xl border border-border bg-white p-6 sm:p-7">
+            <p class="text-xs font-bold tracking-[0.14em] text-secondary-blue">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <h2 class="mt-5 text-lg font-bold text-navy">{method.title}</h2>
+            {method.href ? (
+              <a
+                href={method.href}
+                class="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-blue hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary-blue"
+              >
+                {method.value}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <p class="mt-3 min-h-11 text-sm leading-6 text-secondary-text">{method.value}</p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="bg-soft-blue py-12 sm:py-14">
+      <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
+        <div>
+          <h2 class="text-xl font-bold text-navy">Lihat katalog trainer</h2>
+          <p class="mt-2 text-sm leading-6 text-secondary-text">
+            Jelajahi trainer dan informasi produk yang tersedia.
+          </p>
+        </div>
+        <Button href="/produk/" variant="secondary">Kembali ke produk</Button>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

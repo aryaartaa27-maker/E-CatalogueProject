@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "e-catalogue-automotive-education",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist"
+  }
+}

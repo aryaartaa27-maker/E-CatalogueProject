@@ -1,0 +1,135 @@
+# 1. MOTOR STARTER TRAINER
+
+## Tujuan Pembelajaran
+1. Peserta didik mampu mengidentifikasi komponen-komponen utama pada sistem starter kendaraan.
+2. Peserta didik mampu memahami prinsip kerja sistem starter tipe konvensional dan planetary.
+3. Peserta didik mampu memahami hubungan rangkaian kelistrikan serta fungsi setiap komponen dalam proses menghidupkan mesin kendaraan.
+
+## Aplikasi dan Spesifikasi
+
+**Aplikasi:**
+- Digunakan sebagai media pembelajaran sistem kelistrikan otomotif, khususnya sistem starter.
+- Mendukung kegiatan praktikum identifikasi komponen dan pemahaman rangkaian sistem starter.
+- Digunakan untuk demonstrasi prinsip kerja motor starter tipe konvensional dan planetary.
+
+**Spesifikasi:**
+- Dilengkapi komponen nyata berupa baterai, kunci kontak, relay, solenoid, dan motor starter.
+- Menampilkan diagram rangkaian sistem starter sebagai panduan pembelajaran.
+- Mendukung pembelajaran sistem starter tipe konvensional dan planetary.
+- Memiliki konstruksi rangka atau panel yang kokoh.
+- Dirancang untuk menunjang kegiatan praktikum dan memudahkan pemindahan alat.
+
+---
+
+# 2. ERGONOMIC WELDING TABLE
+
+## Tujuan Pembelajaran
+1. Peserta didik mampu memahami fungsi dan penggunaan meja kerja dalam kegiatan praktikum pengelasan.
+2. Peserta didik mampu menerapkan posisi kerja yang ergonomis untuk meningkatkan kenyamanan dan keselamatan selama proses pengelasan.
+3. Peserta didik mampu melakukan persiapan dan penempatan benda kerja secara tepat sebelum proses pengelasan.
+
+## Aplikasi dan Spesifikasi
+
+**Aplikasi:**
+- Digunakan sebagai meja kerja dalam kegiatan praktikum pengelasan.
+- Mendukung proses penempatan dan penataan benda kerja selama kegiatan pengelasan.
+- Membantu menciptakan lingkungan kerja yang lebih ergonomis, aman, dan nyaman bagi peserta didik.
+
+**Spesifikasi:**
+- Memiliki desain meja kerja ergonomis.
+- Menggunakan konstruksi rangka berbahan logam.
+- Dilengkapi permukaan meja berbentuk susunan bilah logam.
+- Memiliki struktur rangka penyangga untuk menjaga kestabilan meja selama penggunaan.
+- Dirancang untuk menunjang aktivitas praktikum pengelasan.
+
+---
+
+# 3. GEARBOX SIMULATOR
+
+## Tujuan Pembelajaran
+1. Peserta didik mampu mengidentifikasi komponen dan susunan roda gigi pada mekanisme transmisi manual.
+2. Peserta didik mampu memahami prinsip kerja transmisi manual serta hubungan antar roda gigi.
+3. Peserta didik mampu memahami perubahan rasio putaran dan proses pemindahan daya mekanis melalui mekanisme roda gigi.
+
+## Aplikasi dan Spesifikasi
+
+**Aplikasi:**
+- Digunakan sebagai media peraga pembelajaran sistem transmisi manual otomotif.
+- Mendukung praktikum identifikasi dan pengamatan susunan roda gigi transmisi.
+- Membantu peserta didik memahami mekanisme perubahan rasio putaran dan penyaluran tenaga pada sistem transmisi.
+
+**Spesifikasi:**
+- Menggunakan susunan roda gigi sebagai komponen utama simulasi.
+- Memperlihatkan mekanisme hubungan antar roda gigi pada sistem transmisi manual.
+- Dilengkapi rangka penyangga untuk menopang unit simulator.
+- Memiliki konstruksi terbuka sehingga mekanisme roda gigi dapat diamati secara langsung.
+- Dirancang sebagai media peraga mekanisme pemindahan daya mekanis.
+
+---
+
+# 4. INJECTOR TESTER
+
+## Tujuan Pembelajaran
+1. Peserta didik mampu memahami fungsi dan prinsip kerja alat pengujian injektor atau nozzle.
+2. Peserta didik mampu melakukan pengujian tekanan dan mengamati pola semprotan (spray pattern) injektor.
+3. Peserta didik mampu memahami kondisi kerja injektor berdasarkan hasil pengamatan tekanan dan pola penyemprotan.
+
+## Aplikasi dan Spesifikasi
+
+**Aplikasi:**
+- Digunakan untuk kegiatan praktikum pengujian tekanan dan pola semprotan injektor atau nozzle.
+- Mendukung pembelajaran sistem bahan bakar pada bidang otomotif.
+- Dapat digunakan sebagai media praktikum pengujian injektor pada aplikasi mesin industri.
+
+**Spesifikasi:**
+- Menggunakan sistem pengoperasian tuas secara manual.
+- Dilengkapi manometer tekanan tinggi dengan pembacaan yang akurat.
+- Memiliki mekanisme tuas yang dirancang untuk pengoperasian halus dan aman.
+- Digunakan untuk pengujian tekanan dan pola semprotan injektor atau nozzle.
+- Memiliki konstruksi alat yang mendukung kegiatan praktikum pengujian sistem bahan bakar.
+
+---
+
+# 5. WIPER SIMULATOR
+
+## Tujuan Pembelajaran
+1. Peserta didik mampu mengidentifikasi komponen dan memahami fungsi sistem wiper pada kendaraan.
+2. Peserta didik mampu memahami prinsip kerja motor wiper dan mekanisme gerakan lengan wiper.
+3. Peserta didik mampu memahami rangkaian serta prinsip kerja sistem kelistrikan wiper otomotif.
+
+## Aplikasi dan Spesifikasi
+
+**Aplikasi:**
+- Digunakan sebagai media pembelajaran sistem kelistrikan bodi otomotif, khususnya sistem wiper.
+- Mendukung praktikum pengamatan mekanisme gerakan motor dan lengan wiper.
+- Membantu peserta didik memahami hubungan antara komponen mekanis dan rangkaian kelistrikan pada sistem pembersih kaca kendaraan.
+
+**Spesifikasi:**
+- Menampilkan mekanisme gerakan lengan wiper secara langsung.
+- Dilengkapi sistem penggerak motor wiper.
+- Memiliki dudukan fleksibel yang dapat disesuaikan (adjustable angle).
+- Menampilkan mekanisme kerja sistem wiper dalam bentuk media peraga.
+- Memiliki konstruksi rangka penyangga untuk menunjang kegiatan praktikum.
+
+---
+
+# 6. BIOPESTICIDE
+
+## Tujuan Pembelajaran
+1. Peserta didik mampu memahami prinsip dasar proses ekstraksi dan pemisahan zat cair menggunakan metode distilasi.
+2. Peserta didik mampu mengidentifikasi fungsi tabung reaktor, sistem pemanas, dan kondensor dalam proses distilasi.
+3. Peserta didik mampu memahami penerapan proses distilasi dalam pembuatan biopestisida dan produk kimia terapan vokasi.
+
+## Aplikasi dan Spesifikasi
+
+**Aplikasi:**
+- Digunakan sebagai media praktikum proses ekstraksi dan pemisahan zat cair melalui metode distilasi.
+- Mendukung pembelajaran proses pengolahan bahan untuk pembuatan biopestisida.
+- Dapat digunakan sebagai media pembelajaran proses kimia terapan pada pendidikan vokasi.
+
+**Spesifikasi:**
+- Dilengkapi tabung atau reaktor pemanas berbahan stainless steel.
+- Menggunakan material stainless steel yang tahan terhadap korosi.
+- Dilengkapi kondensor berbentuk spiral untuk mendukung proses pendinginan dan kondensasi.
+- Memiliki rangka penyangga untuk menopang unit reaktor.
+- Dirancang sebagai alat peraga praktikum proses ekstraksi dan distilasi.

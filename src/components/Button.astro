@@ -1,0 +1,32 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "light";
+  disabled?: boolean;
+}
+
+const { href, variant = "primary", disabled = false } = Astro.props;
+const classes = [
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary-blue",
+  variant === "primary" && "bg-primary-blue text-white hover:bg-navy",
+  variant === "secondary" &&
+    "border border-border bg-white text-navy hover:border-primary-blue hover:bg-soft-blue",
+  variant === "light" && "bg-white text-navy hover:bg-soft-blue",
+  disabled && "cursor-not-allowed opacity-75",
+]
+  .filter(Boolean)
+  .join(" ");
+
+---
+
+{
+  disabled ? (
+    <span aria-disabled="true" class={classes}>
+      <slot />
+    </span>
+  ) : (
+    <a href={href} class={classes}>
+      <slot />
+    </a>
+  )
+}
